@@ -6,8 +6,6 @@ A small Bash script that turns a YouTube video into a transcript and a summary, 
 2. transcribes it with `whisper-cli` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp), to `.txt` and `.srt`;
 3. has [Claude Code](https://claude.com/claude-code) summarise the transcript in Markdown (optional).
 
-The script's messages and the summary prompt are in French.
-
 ## Requirements
 
 - `yt-dlp` (and `ffmpeg`, which it uses for the conversion)
@@ -50,7 +48,7 @@ For each video, in `OUT_DIR`, files named after the title and video id:
 - `.wav`: the audio
 - `.txt`: the transcript
 - `.srt`: subtitles with timestamps
-- `.resume.md`: the summary (also printed to the terminal)
+- `.summary.md`: the summary (also printed to the terminal)
 
 The summary step runs Claude Code non-interactively with no tools, no MCP servers, no slash commands and no saved session, so the model can only write text. If the summary fails, the transcript is kept and the script exits with status 1.
 
